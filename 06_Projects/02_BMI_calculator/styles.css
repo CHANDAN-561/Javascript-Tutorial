@@ -1,0 +1,318 @@
+:root {
+  --bg: #eef3f0;
+  --card: #ffffff;
+  --ink: #1d2b26;
+  --muted: #5c6b65;
+  --line: #d9e2dd;
+  --accent: #1f7a5c;
+  --accent-dark: #17614a;
+
+  --c-under: #e6f0fa;
+  --c-normal: #e3f4e8;
+  --c-over: #fff3d6;
+  --c-obese: #fde4e1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--card);
+  border-radius: 14px;
+  padding: 2rem 1.75rem;
+  box-shadow: 0 6px 24px rgba(29, 43, 38, 0.08);
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.9rem;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+}
+
+.field {
+  margin-bottom: 1.1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  font: inherit;
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+input::placeholder {
+  color: #9aa7a1;
+}
+
+input:focus,
+button:focus-visible {
+  outline: 3px solid rgba(31, 122, 92, 0.3);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+button {
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.8rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent-dark);
+}
+
+.result {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 1.5rem;
+  padding: 1rem 1.1rem;
+  background: var(--bg);
+  border-radius: 10px;
+}
+
+.result-label {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.result-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.ranges {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+h2 {
+  margin: 0 0 0.8rem;
+  font-size: 1.1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  padding: 0.55rem 0.85rem;
+  text-align: left;
+}
+
+th {
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
+
+tr.underweight td { background: var(--c-under); }
+tr.normal td      { background: var(--c-normal); }
+tr.overweight td  { background: var(--c-over); }
+tr.obese td       { background: var(--c-obese); }
+
+.note {
+  margin: 1rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 1.5rem 1.1rem;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 36px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #b4b0b0;
+  color: #243044;
+  font-family: Arial, sans-serif;
+}
+
+.page {
+  width: 100%;
+  max-width: 520px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e3e9f1;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 8px 24px rgba(25, 45, 75, 0.06);
+}
+
+h1 {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 28px;
+}
+
+.intro {
+  margin: 0 0 24px;
+  text-align: center;
+  color: #667085;
+  line-height: 1.5;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid #cfd8e3;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  border-radius: 5px;
+  border: 0;
+  outline: 0;
+  font-size: 16px;
+}
+
+.unit {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  color: #667085;
+  background: #f7f9fc;
+  border-left: 1px solid #cfd8e3;
+}
+
+.input-wrap:focus-within {
+  border-color: #3978d5;
+  box-shadow: 0 0 0 3px rgba(57, 120, 213, 0.12);
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 5px;
+  background: #2868c7;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+} */
