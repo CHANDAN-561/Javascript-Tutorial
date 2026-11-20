@@ -29,6 +29,6 @@ userForm.addEventListener('submit', function(event) {
     } else if (bmi < 40) {
         category.innerHTML = '<span><h3>Obese (Class II)</h3></span>';
     } else {
-        category.innnerHTML = '<span><h3>Obese (Class III)</h3></span>';
+        category.innerHTML = '<span><h3>Obese (Class III)</h3></span>';
     }
 });
