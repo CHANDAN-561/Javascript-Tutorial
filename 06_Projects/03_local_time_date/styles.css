@@ -1,0 +1,72 @@
+:root {
+  --bg: #dfe8ee;
+  --card-top: #23405a;
+  --card-bottom: #162a3d;
+  --text: #f2f6f9;
+  --muted: #9db3c4;
+  --accent: #7fd1c0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  background: var(--bg);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+.widget {
+  width: 100%;
+  max-width: 340px;
+  padding: 2rem 1.75rem;
+  text-align: center;
+  color: var(--text);
+  background: linear-gradient(160deg, var(--card-top), var(--card-bottom));
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(22, 42, 61, 0.28);
+}
+
+.widget p {
+  margin: 0;
+}
+
+.day {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.time {
+  margin: 0.4rem 0 0.5rem;
+  font-size: 3.2rem;
+  font-weight: 300;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.date {
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.zone {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  font-size: 1rem;
+  color: var(--muted);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+@media (max-width: 380px) {
+  .time {
+    font-size: 2.6rem;
+  }
+}
