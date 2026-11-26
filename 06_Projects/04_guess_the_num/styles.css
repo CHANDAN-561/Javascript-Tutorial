@@ -1,0 +1,259 @@
+/* ---------- Theme ----------
+   Follows the device's light/dark setting by default.
+   The toggle (a hidden checkbox) flips whichever theme is active.
+   Colors use light-dark(light value, dark value). */
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#eeeaf6, #15131f);
+  --card: light-dark(#fdf7f3, #1f1c2e);
+  --ink: light-dark(#241f3a, #ecebf5);
+  --muted: light-dark(#6a6585, #a19db8);
+  --line: light-dark(#ddd8ec, #36324b);
+  --accent: light-dark(#5b4bd6, #9b8fff);
+  --accent-dark: light-dark(#4636b8, #b3a9ff);
+  --btn-text: light-dark(#ffffff, #15131f);
+  --soft: light-dark(#f5f3fc, #2a2640);
+  --input-bg: light-dark(#ffffff, #171526);
+  --placeholder: light-dark(#a5a1ba, #7d789a);
+  --ring: light-dark(rgba(91, 75, 214, 0.3), rgba(155, 143, 255, 0.4));
+  --shadow: light-dark(rgba(36, 31, 58, 0.1), rgba(0, 0, 0, 0.45));
+  --highlight: #f4b740;
+
+  /* toggle knob: position and icon reflect the theme currently shown */
+  --knob-x: 0rem;
+  --icon: "\2600";
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --knob-x: 1.4rem;
+    --icon: "\263E";
+  }
+  :root:has(#theme-toggle:checked) {
+    color-scheme: light;
+    --knob-x: 0rem;
+    --icon: "\2600";
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root:has(#theme-toggle:checked) {
+    color-scheme: dark;
+    --knob-x: 1.4rem;
+    --icon: "\263E";
+  }
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  transition: background 0.2s, color 0.2s;
+}
+
+.game {
+  width: 100%;
+  max-width: 460px;
+  padding: 1.25rem 1.75rem 2rem;
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px var(--shadow);
+  transition: background 0.2s;
+}
+
+h1 {
+  margin: 0 0 1.25rem;
+  text-align: center;
+  font-size: 1.9rem;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* ---------- Theme toggle ---------- */
+.theme-switch {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.25rem;
+}
+
+#theme-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 3.5rem;
+  height: 2rem;
+  margin: 0;
+  background: var(--soft);
+  border: 1.8px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.switch::after {
+  content: var(--icon);
+  position: absolute;
+  top: calc(50% - 0.8rem);
+  left: 0.15rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: #241f3a;
+  background: var(--highlight);
+  border-radius: 50%;
+  transform: translateX(var(--knob-x));
+  transition: transform 0.2s;
+}
+
+#theme-toggle:focus-visible + .switch {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ---------- Instructions ---------- */
+.instructions {
+  padding: 1rem 1.1rem;
+  background: var(--soft);
+  border-left: 4px solid var(--highlight);
+  border-radius: 8px;
+}
+
+.instructions ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.instructions li + li {
+  margin-top: 0.3rem;
+}
+
+/* ---------- Form ---------- */
+form {
+  margin-top: 1.5rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+input[type="number"] {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0.85rem;
+  font: inherit;
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--input-bg);
+}
+
+input::placeholder {
+  color: var(--placeholder);
+}
+
+input[type="number"]:focus,
+button:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+button {
+  padding: 0.7rem 1.4rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--btn-text);
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent-dark);
+}
+
+/* ---------- Feedback ---------- */
+.message {
+  min-height: 1.5rem;
+  margin: 1rem 0 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+.status {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  background: var(--soft);
+  border-radius: 8px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.remaining {
+  font-size: 1.5rem;
+  color: var(--ink);
+}
+
+/* ---------- History ---------- */
+.history {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.guesses {
+  margin: 0;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.newGame-button {
+  margin: 1.5rem auto 0;
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .game {
+    padding: 1rem 1.1rem 1.5rem;
+  }
+}

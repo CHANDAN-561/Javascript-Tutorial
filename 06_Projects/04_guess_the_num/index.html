@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Number Guessing Game</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game">
+    <div class="theme-switch">
+      <input type="checkbox" id="theme-toggle" role="switch" aria-label="Dark mode">
+      <label class="switch" for="theme-toggle" title="Toggle dark mode"></label>
+    </div>
+
+    <h1>Number Guessing Game</h1>
+
+    <section class="instructions">
+      <h2>How to play</h2>
+      <ul>
+        <li>I'm thinking of a number between <strong>1</strong> and <strong>100</strong>.</li>
+        <li>You have <strong>10 guesses</strong> to find it.</li>
+        <li>After each guess, you'll be told if it was too high or too low.</li>
+      </ul>
+    </section>
+
+    <form id="guess-form" action="#" method="get" novalidate>
+      <label for="guess-field">Enter your guess</label>
+      <div class="row">
+        <input type="number" min="1" max="100" id="guess-field" name="guess-field" placeholder="1 - 100">
+        <button type="submit" id="submit-guess">Guess</button>
+      </div>
+    </form>
+
+    <p class="message" id="message" aria-live="polite"></p>
+
+    <div class="status">
+      <span>Guesses left</span>
+      <span class="remaining" id="remaining">10</span>
+    </div>
+
+    <section class="history">
+      <h2>Your previous guesses</h2>
+      <p class="guesses" id="guesses">No guesses yet</p>
+      <button class="newGame-button" id="newGame-button">new game</button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
