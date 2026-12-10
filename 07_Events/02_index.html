@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stopwatch</title>
+</head>
+<body style="background-color: #212121; color: #fff;">
+    <h1 id="time" style="display: grid;  place-items: center;">-- : -- --</h1>
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+    <p id="des" style="display: none; place-items: center;">--</p>
+    <script>
+        const startButton = document.getElementById('start');
+        const stopButton = document.getElementById('stop');
+        const timeArea = document.getElementById('time');
+        const description = document.getElementById('des');
+        let checkpoint;
+
+        startButton.addEventListener('click', function(event) {
+            setInterval(function() {
+                const date = new Date();
+                timeArea.textContent = date.toLocaleTimeString();
+            }, 1000);
+
+            checkpoint = setTimeout(function() {
+                const newDate = new Date();
+                description.textContent = newDate.toLocaleTimeString();
+                description.style.display = "grid";
+            },5000)
+        });
+
+        stopButton.addEventListener('click', function(event) {
+            clearTimeout(checkpoint);
+            description.textContent = 'checkpoint stopped';
+            description.style.display = "grid";
+        });
+    </script>
+</body>
+</html>
